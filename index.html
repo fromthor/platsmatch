@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Platsmatch matches your resume with every job ad in Platsbanken, the Swedish public job board.">
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Platsmatch matches your resume with every job ad in Platsbanken, the Swedish public job board.">
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' blob:; connect-src https://jobsearch.api.jobtechdev.se; img-src data:; font-src data:">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%231a1ad6'/%3E%3Cpath fill-rule='evenodd' d='M1 1h5v1h1v2H6v1H3v2H1zM3 2h2v2H3z' fill='%23ffe93c'/%3E%3C/svg%3E">
 <title>Platsmatch</title>
 <style>
@@ -64,7 +64,7 @@ h2{font-size:21px;line-height:1.25;font-weight:600;margin:0 0 4px;overflow-wrap:
 .cols{grid-template-columns:minmax(0,1fr);gap:0}#filters{display:block}.views button{flex:1 1 auto;padding:10px 8px;font-size:15px}aside{position:static;max-height:none;padding:0}#rest{display:none}.flip #rest{display:block}
 article{grid-template-columns:minmax(0,1fr) 150px;gap:6px 0;padding-inline:8px}.num{justify-self:start;order:1}.score{order:2;font-size:16px;display:flex;gap:10px;align-items:center;justify-content:end}.bar{width:80px;margin:0}.body{grid-column:1/-1;order:3}h2{font-size:20px}
 #resume{flex:1 1 auto;max-width:none}}
-</style><script>try{if(JSON.parse(localStorage.getItem('theme'))==='light')document.documentElement.dataset.theme='light'}catch{}</script></head><body>
+</style><script>try{if(JSON.parse(localStorage.getItem('theme'))==='dark')document.documentElement.dataset.theme='dark'}catch{}</script></head><body>
 <div class="strip"><div class="langs" role="group" aria-label="Language / Språk"><button type="button" id="l-en" lang="en">English</button><button type="button" id="l-sv" lang="sv">Svenska</button></div><div class="langs" role="group" data-label="theme"><button type="button" id="t-dark" data-t="dark"></button><button type="button" id="t-light" data-t="light"></button></div><span id="date" aria-hidden="true"></span><span id="clock" aria-hidden="true"></span><a id="github" href="https://github.com/fromthor/platsmatch" target="_blank" rel="noopener noreferrer">GitHub<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 8.5 8 2M2.5 1.5h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div>
 <header class="banner"><div class="wrap"><div class="brand"><h1>Plats<span>match</span></h1><p data-t="tagline"></p></div><div class="side"><button type="button" id="resume"></button><button type="button" id="noresume" hidden data-t="remove"></button></div></div></header>
 <div id="dropall" hidden><b data-t="drop"></b><span data-t="dropTypes"></span></div>
@@ -1331,7 +1331,7 @@ for (const x of ['en', 'sv']) $('l-' + x).onclick = () => { put('lang', x); setL
 // ── light or dark, remembered (the head of the page applies it before anything is drawn) ──
 function setTheme(l) { document.documentElement.dataset.theme = l; document.querySelector('meta[name=theme-color]').content = l === 'light' ? '#ffffff' : '#000000'; for (const x of ['dark', 'light']) $('t-' + x).setAttribute('aria-pressed', x === l); }
 for (const x of ['dark', 'light']) $('t-' + x).onclick = () => { put('theme', x); setTheme(x); };
-setTheme(document.documentElement.dataset.theme || 'dark');
+setTheme(document.documentElement.dataset.theme);
 
 // ── teletext dressing ──
 $('filters').onclick = () => { const open = document.body.classList.toggle('flip'); $('filters').setAttribute('aria-expanded', open); if (open) $('rest').scrollIntoView(); };

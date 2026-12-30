@@ -2,8 +2,6 @@
   <img src="assets/icon.png" width="64" alt="Platsmatch icon" />
 </p>
 
-<br>
-
 <p align="center">
   <strong>Platsmatch</strong>
 </p>
@@ -18,6 +16,8 @@
 <p align="center">
   Match jobs on Arbetsförmedlingen's Platsbanken with your resume.
 </p>
+
+<br>
 
 <p align="center">
   <a href="https://platsmatch.fromthor.com">platsmatch.fromthor.com</a>
